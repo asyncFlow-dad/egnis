@@ -1,0 +1,824 @@
+/* 골라담기 커스텀 옵션 UI - Figma 상세페이지 기준 */
+
+.option-picker {
+  --op-primary: #ff6333;
+  --op-primary-dark: #ef5420;
+  --op-primary-soft: #fff3ed;
+  --op-danger: #f03e3e;
+  --op-danger-soft: #ffe9e8;
+  --op-border: #efefef;
+  --op-border-strong: #dedede;
+  --op-bg: #ffffff;
+  --op-bg-muted: #f7f7f7;
+  --op-bg-selected: #f4f4f4;
+  --op-text: #151515;
+  --op-text-muted: #777777;
+  --op-text-light: #9a9a9a;
+  --op-radius: 4px;
+  --op-touch: 44px;
+
+  font-family:
+    'Pretendard',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans KR',
+    sans-serif;
+  color: var(--op-text);
+}
+
+.option-picker__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--op-radius);
+  background: var(--op-bg-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-picker__header:focus-visible {
+  outline: 2px solid var(--op-primary);
+  outline-offset: 2px;
+}
+
+.option-picker__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.option-picker__subtitle {
+  display: none;
+}
+
+.option-picker__chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: 12px;
+  border-right: 1.5px solid #777;
+  border-bottom: 1.5px solid #777;
+}
+
+.option-picker__body {
+  overflow: hidden;
+}
+
+.option-picker__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--op-bg);
+}
+
+.option-picker__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 78px minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: center;
+  min-height: 76px;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid var(--op-border);
+  border-radius: 0;
+  background: var(--op-bg);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-picker__card:focus-visible {
+  outline: 2px solid var(--op-primary);
+  outline-offset: -2px;
+}
+
+.option-picker__card::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #d8d8d8;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Figma: 선택 행은 좌측 바 없이 연한 주황 배경 + 라운드만 사용 */
+.option-picker__card.is-active {
+  background: var(--op-primary-soft);
+  border-radius: 8px;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+/* Figma 라디오: 얇은 오렌지 링 + 중앙 도트 */
+.option-picker__card.is-active::before {
+  border: 1.5px solid var(--op-primary);
+}
+
+.option-picker__card.is-active::after {
+  content: '';
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--op-primary);
+}
+
+.option-picker__card.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.option-picker__card.is-disabled::before {
+  border-color: #e0e0e0;
+  background: #f5f5f5;
+}
+
+.option-picker__label {
+  grid-column: 2;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
+.option-picker__card.is-active .option-picker__label {
+  color: var(--op-primary);
+}
+
+.option-picker__pricing {
+  grid-column: 3;
+  min-width: 0;
+}
+
+.option-picker__price-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.option-picker__price-line strong {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.option-picker__discount {
+  color: #444;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.option-picker__highlight {
+  margin-left: 4px;
+  color: var(--op-primary);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.option-picker__badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--op-danger-soft);
+  color: var(--op-danger);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.option-picker__unit {
+  margin: 3px 0 0;
+  color: var(--op-text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.option-picker__flavors {
+  margin-top: 16px;
+  background: var(--op-bg);
+}
+
+.option-picker__flavors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--op-radius);
+  background: var(--op-bg-muted);
+}
+
+.option-picker__flavors-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.option-picker__flavors-close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--op-text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.option-picker__flavor-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--op-bg);
+}
+
+.option-picker__flavor-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--op-border);
+}
+
+.option-picker__flavor-item:last-child {
+  border-bottom: 0;
+}
+
+.option-picker__flavor-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.option-picker__flavor-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.option-picker__flavor-thumb i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(21, 21, 21, 0.55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.option-picker__flavor-item.is-soldout .option-picker__flavor-info strong,
+.option-picker__flavor-item.is-soldout .option-picker__flavor-info span {
+  color: #b5b5b5;
+}
+
+.option-picker__flavor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.option-picker__flavor-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.option-picker__flavor-info > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--op-text-muted);
+  font-size: 12px;
+}
+
+.option-picker__flavor-tag {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--op-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.option-picker__qty {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 32px;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.option-picker__qty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--op-bg-muted);
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.option-picker__qty button:focus-visible,
+.option-picker__flavors-close:focus-visible,
+.option-picker__complete:focus-visible,
+.option-picker__remove:focus-visible {
+  outline: 2px solid var(--op-primary);
+  outline-offset: 2px;
+}
+
+.option-picker__qty button:disabled {
+  color: #c4c4c4;
+  cursor: default;
+}
+
+.option-picker__qty > span {
+  display: inline-block;
+  width: 36px;
+  color: var(--op-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.option-picker__flavor-item.is-soldout .option-picker__qty > span {
+  color: #c4c4c4;
+}
+
+.option-picker__flavors-footer {
+  margin-top: 4px;
+}
+
+.option-picker__flavors-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--op-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.option-picker__flavors-total {
+  color: var(--op-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.option-picker__complete {
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--op-radius);
+  background: #d9d9d9;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.option-picker__complete:not(:disabled) {
+  background: #1a1a1a;
+  cursor: pointer;
+}
+
+.option-picker__selected {
+  margin-top: 12px;
+}
+
+.option-picker__selected-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+}
+
+.option-picker__selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option-picker__selected-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 13px 12px 12px;
+  border: 1px solid var(--op-border);
+  border-radius: var(--op-radius);
+  background: var(--op-bg-selected);
+}
+
+.option-picker__selected-info {
+  min-width: 0;
+}
+
+.option-picker__selected-info strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.option-picker__selected-info > span {
+  display: block;
+  color: var(--op-text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.option-picker__selected-info > span.option-picker__qty {
+  display: inline-flex;
+  width: auto;
+  margin-top: 10px;
+  height: 28px;
+}
+
+.option-picker__selected-info .option-picker__qty button {
+  width: 26px;
+  font-size: 13px;
+}
+
+.option-picker__selected-info .option-picker__qty > span {
+  width: 30px;
+  font-size: 11px;
+}
+
+.option-picker__selected-price {
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-picker__selected-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--op-border-strong);
+  border-radius: var(--op-radius);
+  background: #fafafa;
+  color: var(--op-text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.option-picker__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+
+.option-picker__remove::before,
+.option-picker__remove::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 6px;
+  width: 12px;
+  height: 1px;
+  background: #777;
+}
+
+.option-picker__remove::before {
+  transform: rotate(45deg);
+}
+
+.option-picker__remove::after {
+  transform: rotate(-45deg);
+}
+
+/* Figma: 총 수량 우측 상단 검정 말풍선 (부족 수량 안내) */
+.option-picker__flavors-total-row {
+  position: relative;
+}
+
+.option-picker__total-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #1f2024;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.option-picker__total-tip em {
+  color: var(--op-primary);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.option-picker__total-tip::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #1f2024;
+}
+
+/* Figma: 선택한 구성이 없으면 섹션 자체를 노출하지 않음 */
+.option-picker__selected.is-empty {
+  display: none;
+}
+
+/* 과제 원칙: 기본 옵션 UI 숨김은 display:none만 사용 (DOM은 유지) */
+.option-picker-native-hidden {
+  display: none !important;
+}
+
+/* 동적 선택행 생성 후에도 Cafe24 기본 목록은 DOM만 유지한다. */
+body:has(#custom-option-picker) #totalProducts {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  .option-picker__header {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .option-picker {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .option-picker__header {
+    min-height: 46px;
+  }
+
+  .option-picker__card {
+    grid-template-columns: 24px 64px minmax(0, 1fr);
+    min-height: 68px;
+    padding: 12px 8px;
+  }
+
+  .option-picker__flavors {
+    margin-top: 12px;
+  }
+
+  .option-picker__flavors-header {
+    position: sticky;
+    top: 52px;
+    z-index: 3;
+    border: 1px solid var(--op-border);
+    background: #fff;
+  }
+
+  .option-picker__flavor-item {
+    min-height: 68px;
+    padding: 10px 0;
+  }
+
+  .option-picker__qty {
+    height: 40px;
+  }
+
+  .option-picker__qty button {
+    width: 40px;
+  }
+
+  .option-picker__qty > span {
+    width: 32px;
+  }
+
+  .option-picker__flavors-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    margin: 0 -16px;
+    padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--op-border);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .option-picker__flavors-total-row {
+    padding: 4px 0 8px;
+    border-bottom: 0;
+  }
+
+  .option-picker__complete {
+    min-height: 52px;
+    margin-top: 0;
+    border-radius: 6px;
+  }
+
+  .option-picker__label {
+    font-size: 14px;
+  }
+
+  .option-picker__price-line strong {
+    font-size: 14px;
+  }
+
+  .option-picker__discount,
+  .option-picker__highlight {
+    font-size: 12px;
+  }
+
+  .option-picker__selected {
+    margin-top: 10px;
+  }
+}
+/* Figma 상품 요약 — Cafe24 원본 상품정보 DOM은 숨김 상태로 보존 */
+.figma-product-summary__source {
+  display: none !important;
+}
+
+.figma-product-summary {
+  color: #111;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.figma-product-summary__badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+
+.figma-product-summary__badges strong,
+.figma-product-summary__badges span {
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.figma-product-summary__badges strong {
+  background: #ff6333;
+  color: #fff;
+  font-style: italic;
+}
+
+.figma-product-summary__badges span {
+  border: 1px solid #ededed;
+  color: #666;
+}
+
+.figma-product-summary__title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.figma-product-summary__description,
+.figma-product-summary__original,
+.figma-product-summary__review {
+  margin: 0;
+}
+
+.figma-product-summary__description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.figma-product-summary__original {
+  margin-top: 18px;
+  color: #b0b0b0;
+  font-size: 15px;
+  text-decoration: line-through;
+}
+
+.figma-product-summary__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.figma-product-summary__discount {
+  color: #ff6333;
+  font-size: 23px;
+}
+
+.figma-product-summary__sale {
+  font-size: 24px;
+}
+
+.figma-product-summary__unit {
+  color: #999;
+  font-size: 12px;
+}
+
+.figma-product-summary__coupon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 18px 0 14px;
+  border-radius: 6px;
+  background: #fff1ea;
+  color: #e95c2b;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.figma-product-summary__review {
+  padding: 0 0 16px;
+  border-bottom: 1px solid #ededed;
+  color: #777;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.figma-product-summary__delivery {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 16px 12px;
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid #ededed;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.figma-product-summary__delivery dt {
+  color: #777;
+}
+
+.figma-product-summary__delivery dd {
+  margin: 0;
+}
+
+.figma-product-summary__delivery dd strong {
+  color: #ff6333;
+}
+
+.figma-product-summary__delivery small {
+  color: #777;
+  font-size: 11px;
+}
+
+@media (max-width: 767px) {
+  .figma-product-summary__title {
+    font-size: 21px;
+  }
+
+  .figma-product-summary__sale,
+  .figma-product-summary__discount {
+    font-size: 22px;
+  }
+}

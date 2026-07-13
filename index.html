@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>[골라담기] 한끼통살 닭가슴살 18종</title>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
+    />
+    <link rel="stylesheet" href="/cafe24/css/detail-page.css" />
+    <link rel="stylesheet" href="/cafe24/css/option-picker.css" />
+  </head>
+  <body class="detail-body">
+    <!-- PC 헤더 -->
+    <header class="detail-header">
+      <div class="detail-header__promo">
+        회원 가입 시 즉시 사용 가능한 <strong>45,000원</strong> 쿠폰팩을
+        드려요!&nbsp;&nbsp;›
+      </div>
+      <div class="detail-header__inner">
+        <div class="detail-header__top">
+          <a class="detail-header__logo" href="#">한끼통살</a>
+          <form
+            class="detail-header__search"
+            role="search"
+            style="margin-right: 0"
+          >
+            <img
+              class="detail-header__search-icon"
+              src="/assets/images/search_icon.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              placeholder="검색어를 입력해 주세요"
+              aria-label="상품 검색"
+            />
+          </form>
+          <div class="detail-header__utils">
+            <img src="/assets/icons/icon-login.png" alt="로그인" />
+            <img src="/assets/icons/icon-cart.png" alt="장바구니" />
+            <img src="/assets/icons/icon-headset.png" alt="고객센터" />
+          </div>
+        </div>
+        <nav class="detail-header__nav" aria-label="주요 메뉴">
+          <a href="#">카테고리</a>
+          <a href="#" class="is-active">역조공특가</a>
+          <a href="#">베스트</a>
+          <a href="#">대량구매</a>
+          <a href="#">맛별구매</a>
+          <a href="#">신제품</a>
+          <span class="detail-header__sale">⚡ 신상반값</span>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 모바일 헤더 -->
+    <header class="mobile-header">
+      <button type="button" class="mobile-header__menu" aria-label="메뉴">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <a class="mobile-header__logo" href="#">한끼통살</a>
+      <div class="mobile-header__actions">
+        <button
+          type="button"
+          class="mobile-header__icon"
+          aria-label="마이페이지"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="8"
+              r="3.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="M5 19c1.2-3 3.4-4.5 7-4.5s5.8 1.5 7 4.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="mobile-header__icon mobile-header__cart"
+          aria-label="장바구니"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M7 8h13l-1.2 8H8.2L7 8Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 8V6a3 3 0 0 1 6 0v2"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="mobile-header__cart-badge" id="mobile-cart-badge"
+            >0</span
+          >
+        </button>
+        <button type="button" class="mobile-header__icon" aria-label="검색">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="6.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="m16.5 16.5 4 4"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-page__layout">
+        <section class="detail-gallery" aria-label="상품 이미지">
+          <div class="detail-gallery__hero">
+            <img
+              src="/assets/images/pick-hero-chicken.png"
+              alt="원하는 맛을 다양하게 골라담기. 한끼통살 통 닭가슴살 제품 이미지"
+            />
+          </div>
+          <nav class="detail-gallery__tabs" aria-label="상품 상세 메뉴">
+            <a class="is-active" href="#detail-content">상세정보</a>
+            <a href="#detail-content">리뷰(103,953)</a>
+            <a href="#detail-content">영양정보</a>
+            <a href="#purchase-area">구매안내</a>
+          </nav>
+          <section
+            class="detail-content"
+            id="detail-content"
+            aria-label="상품 상세 설명"
+          >
+            <img
+              src="/assets/images/detail-chicken.png"
+              alt="시간 낭비, 돈 낭비 그만 닭가슴살 돌고 돌아. 어차피 결국엔 통닭가슴살"
+            />
+          </section>
+        </section>
+
+        <section class="detail-info" aria-label="상품 정보">
+          <div class="detail-info__badges">
+            <span class="detail-info__badge detail-info__badge--hot"
+              >⚡ 온라인 최저가</span
+            >
+            <span class="detail-info__badge detail-info__badge--mall"
+              >한끼통살 공식몰</span
+            >
+          </div>
+
+          <h1 class="detail-info__title" id="product-title">
+            [골라담기] 한끼통살 통 닭가슴살 18종
+          </h1>
+          <p class="detail-info__subtitle" id="product-subtitle">
+            최저가로 즐기는 통살 닭가슴살 100개 골라담기
+          </p>
+
+          <span class="detail-info__price-original" id="product-original"
+            >33,000원</span
+          >
+          <div class="detail-info__price-row">
+            <span class="detail-info__discount" id="product-discount">25%</span>
+            <strong class="detail-info__price" id="product-price"
+              >24,700원</strong
+            >
+            <span class="detail-info__unit-price" id="product-unit-price"
+              >(개당 2,470원)</span
+            >
+          </div>
+
+          <button type="button" class="detail-info__coupon">
+            <img
+              src="/assets/images/coupon.png"
+              alt="coupon"
+              width="20px"
+              height="20px"
+            />
+            1초 가입 후 <em>쿠폰팩 받기</em> ›
+          </button>
+          <p class="detail-info__review" id="product-review">
+            ⭐ <b>4.9</b> · <u>리뷰 23,504</u>
+          </p>
+
+          <dl class="detail-info__meta">
+            <div class="detail-info__meta-row">
+              <dt>출고정보</dt>
+              <dd>
+                <span class="detail-info__today">🚚 오늘출발</span>
+                <strong>평일 14시 / 주말 9시 이전 결제시 당일출고</strong>
+                <span class="detail-info__meta-note"
+                  >공휴일 제외, 주문량에 따라 최대 5영업일 이내 출고</span
+                >
+              </dd>
+            </div>
+            <div class="detail-info__meta-row">
+              <dt>배송비</dt>
+              <dd id="shipping-fee">
+                <strong>3,000원</strong>
+                <span class="detail-info__meta-note"
+                  >(4만원 이상 구매 시 무료배송)</span
+                >
+              </dd>
+            </div>
+          </dl>
+
+          <div class="detail-info__option-area">
+            <div id="product_option_area" class="xans-product-option">
+              <div class="detail-dev-shell">
+                <p class="detail-dev-shell__title">
+                  카페24 기본 텍스트버튼 옵션 (동기화 대상, 실제 적용 시 숨김)
+                </p>
+                <table>
+                  <tbody>
+                    <tr module="product_option">
+                      <th scope="row">옵션</th>
+                      <td>
+                        <ul
+                          class="ec-product-button"
+                          id="native-option-buttons"
+                        ></ul>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="totalProducts" class="detail-dev-shell">
+              <p class="detail-dev-shell__title">
+                카페24 선택상품 목록 (동기화 대상)
+              </p>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>상품 정보</th>
+                    <th>수량</th>
+                    <th>가격</th>
+                    <th>삭제</th>
+                  </tr>
+                </thead>
+                <tbody id="native-selected-body"></tbody>
+              </table>
+            </div>
+
+            <div id="custom-option-picker"></div>
+          </div>
+
+          <div class="detail-purchase" id="purchase-area">
+            <p class="detail-purchase__social">
+              <span>
+                <img
+                  src="/assets/icons/icon-coin.gif"
+                  alt="코인"
+                  style="width: 20px; height: 20px"
+                />
+              </span>
+              오늘
+              <b id="purchase-social-count">23</b>명이&nbsp;구매했어요
+            </p>
+
+            <div class="detail-purchase__shipping">
+              <div class="detail-purchase__bar">
+                <progress
+                  id="shipping-progress"
+                  class="detail-purchase__progress"
+                  value="0"
+                  max="40000"
+                  aria-label="무료배송까지 진행률"
+                ></progress>
+                <span class="detail-purchase__truck" aria-hidden="true"
+                  >🚚</span
+                >
+              </div>
+              <div class="detail-purchase__shipping-row">
+                <p id="shipping-message">
+                  <em>40,000원</em> 더 담으면 <em>무료배송</em>
+                </p>
+                <span>4만원</span>
+              </div>
+            </div>
+
+            <div class="detail-purchase__total">
+              <span>총 <b id="purchase-count">0</b>세트</span>
+              <strong id="purchase-total">총 0원</strong>
+            </div>
+            <div class="detail-purchase__actions">
+              <button
+                type="button"
+                class="detail-purchase__btn detail-purchase__btn--cart"
+                aria-label="장바구니 담기"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 8h13l-1.2 8H8.2L7 8Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9 8V6a3 3 0 0 1 6 0v2"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="detail-purchase__btn detail-purchase__btn--npay"
+                aria-label="네이버페이로 구매하기"
+              >
+                <b>N</b> pay
+              </button>
+              <button
+                type="button"
+                class="detail-purchase__btn detail-purchase__btn--buy"
+              >
+                바로 구매하기
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="/cafe24/js/option-config.js"></script>
+    <script src="/cafe24/js/option-picker.js"></script>
+    <script src="/cafe24/js/detail-boot.js"></script>
+    <script src="/cafe24/js/detail-page.js"></script>
+  </body>
+</html>

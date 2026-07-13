@@ -1,0 +1,18 @@
+{
+  "name": "ignis-cafe24-option-picker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run scripts/dev-server.js",
+    "lint": "eslint cafe24 scripts",
+    "check:structure": "bun run scripts/check-structure.js",
+    "test:e2e": "bun run scripts/e2e-option-picker.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.6.0",
+    "globals": "^17.7.0",
+    "playwright": "^1.61.1"
+  }
+}
