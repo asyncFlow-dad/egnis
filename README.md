@@ -109,6 +109,3 @@ bun run dev or npm run dev
 - [x] 7. 선택 상태(UI) 표시
 - [x] 8. 외부 설정 JS 분리
 - [x] 9. PC / 모바일 반응형 지원
-
-QA 일자: 2026-07-13
-검증 결과: 9개 중 9개 완료. `option-picker.js` CDN 재업로드 필요 (`detail-boot.js` 사용 스킨은 함께 업로드)
