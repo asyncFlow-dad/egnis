@@ -7,7 +7,8 @@
     "dev": "bun run scripts/dev-server.js",
     "lint": "eslint cafe24 scripts",
     "check:structure": "bun run scripts/check-structure.js",
-    "test:e2e": "bun run scripts/e2e-option-picker.js"
+    "test:e2e": "bun run scripts/e2e-option-picker.js",
+    "test:e2e:cafe24": "bun run scripts/e2e-cafe24-live.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

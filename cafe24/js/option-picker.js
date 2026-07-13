@@ -6,7 +6,7 @@
     nativeArea: '#product_option_area, .prdOption, .xans-product-option',
     nativeOptionRoot: '.ec-product-button, [module="product_option"] td, .productOption',
     nativeOptionItem: 'li, a, button, label, span',
-    nativeSelectedList: '#totalProducts tbody, #option_box .option_products, .option_products',
+    nativeSelectedList: '#totalProducts, #option_box .option_products, .option_products',
     nativeRemoveButton:
       '.delete, .del, .option_del, .btnDelete, [class*="delete"], [class*="del"], a[href*="#none"]',
   };
@@ -259,7 +259,9 @@
     }
 
     function getSelectedList() {
-      return queryFirst(self.selectors.nativeSelectedList);
+      var selectedList = queryFirst(self.selectors.nativeSelectedList);
+      var totalProducts = selectedList && selectedList.closest('#totalProducts');
+      return totalProducts || selectedList;
     }
 
     function findNativeControl(optionValue) {
@@ -287,7 +289,14 @@
     function getSelectedRows() {
       var selectedList = getSelectedList();
       if (!selectedList) return [];
-      return selectedList.querySelectorAll('tr, li, .option_product, .product');
+      var rows = Array.prototype.slice.call(
+        selectedList.querySelectorAll('tr, li, .option_product, .product')
+      );
+      return rows.filter(function (row) {
+        return !rows.some(function (parent) {
+          return parent !== row && parent.contains(row);
+        });
+      });
     }
 
     return {

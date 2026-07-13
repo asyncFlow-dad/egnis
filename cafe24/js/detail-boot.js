@@ -290,7 +290,7 @@
         mount: '#custom-option-picker',
         nativeArea: '#product_option_area, .prdOption, .xans-product-option',
         nativeOptionRoot: '.ec-product-button, [module="product_option"] td',
-        nativeSelectedList: '#totalProducts tbody, #option_box .option_products, .option_products',
+        nativeSelectedList: '#totalProducts, #option_box .option_products, .option_products',
       },
     });
 
